@@ -15,6 +15,17 @@ The hardware integrates four main functional blocks:
 - **Audio interface:** I2S communication with a MAX98357A digital audio amplifier.
 - **Debugging:** SWD interface for programming and hardware debugging.
 
+## PCB Design
+
+The assembled PCB integrates the nRF54L15 microcontroller, nPM1300 power management IC and MAX98357A audio amplifier on a custom-designed board.
+
+<p align="center">
+  <img src="docs/ble_beacon_pcb.jpg"
+       alt="Assembled BLE Beacon PCB"
+       width="400">
+</p>
+
+Assembled PCB with battery holder and main hardware components.
 ## Hardware Schematics
 
 The schematic design is divided into four functional sections.
