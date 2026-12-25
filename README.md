@@ -1,30 +1,93 @@
 # Audio Beacon for Indoor Navigation
 
-PCB design files for a battery-powered Bluetooth Low Energy (BLE) audio beacon, developed as part of the course IELS2003 – Engineering Project III at NTNU.
+PCB design files for a battery-powered Bluetooth Low Energy (BLE) audio beacon, developed as part of the course IELS2003 – Engineering Project III at the Norwegian University of Science and Technology (NTNU).
 
-The device is designed around the **Nordic nRF54L15** and **nPM1300** power management IC, combining wireless communication, battery management and audio output in a compact hardware platform.
+The device is built around the **Nordic nRF54L15** microcontroller and **nPM1300** power management IC, with a MAX98357A audio amplifier for speaker output.
 
 ## Project Overview
 
-The project involved designing and developing a custom PCB for a low-power wireless audio beacon.
+The goal of the project was to develop a compact, battery-powered BLE device capable of receiving wireless communication and producing audio output.
 
-**Main hardware components:**
+The hardware integrates four main functional blocks:
 
-- **nRF54L15:** BLE-enabled microcontroller from Nordic Semiconductor.
-- **nPM1300:** Power management IC for battery charging, voltage regulation and system monitoring.
-- **2.4 GHz PCB antenna:** Integrated antenna for Bluetooth communication.
-- **Audio output:** Speaker interface for audio playback.
+- **Wireless communication:** nRF54L15 microcontroller with a 2.4 GHz PCB antenna.
+- **Power management:** nPM1300 for battery management and voltage regulation.
+- **Audio interface:** I2S communication with a MAX98357A digital audio amplifier.
+- **Debugging:** SWD interface for programming and hardware debugging.
+
+## Hardware Schematics
+
+The schematic design is divided into four functional sections.
+
+### 1. System Architecture
+
+Overview of the complete system, illustrating the connections between the battery, power management, microcontroller, antenna and audio output.
+
+<img src="docs/schematics/nRF_beacon.svg" width="800" alt="System Architecture">
+
+### 2. MCU and RF Design
+
+The nRF54L15 circuit includes power supply decoupling, 32 MHz and 32.768 kHz crystal circuits, SWD debugging interface and the 2.4 GHz RF matching network connected to the PCB antenna.
+
+<img src="docs/schematics/nRF_beacon-MCU.svg" width="800" alt="MCU and RF Schematic">
+
+### 3. Power Management
+
+The nPM1300 handles battery input, voltage regulation and power management. Separate voltage rails supply the RF and audio sections. I2C provides communication between the PMIC and microcontroller for monitoring and control.
+
+<img src="docs/schematics/nRF_beacon-POWER.svg" width="800" alt="Power Management Schematic">
+
+### 4. Audio Interface
+
+Digital audio is transferred from the nRF54L15 through an I2S interface to the MAX98357A amplifier, which drives the connected speaker.
+
+<img src="docs/schematics/nRF_beacon-AUDIO.svg" width="800" alt="Audio Interface Schematic">
+
+**[View complete schematics (PDF)](docs/schematics.pdf)**
+
+## PCB Design
+
+The PCB was designed in KiCad, with responsibility for the complete PCB layout, from component placement and routing to manufacturing files.
+
+**Design considerations:**
+- Component placement and routing.
+- 2.4 GHz antenna layout and RF feedline.
+- Ground plane design and antenna keepout.
+- Power distribution and decoupling.
+- Design for manual SMD assembly.
+
+<!-- Add PCB layout and 3D render images here -->
 
 ## My Contributions
 
-I was primarily responsible for the PCB design and hardware development.
+My primary responsibilities within the three-person team were PCB design and hardware development.
 
-- Designed the PCB layout, from component placement and routing to manufacturing files.
-- Designed the 2.4 GHz antenna layout and impedance-matched feedline.
-- Integrated the nRF54L15 and nPM1300.
-- Implemented I2C communication with the nPM1300 for battery voltage monitoring, buck regulator control and LED management.
+- Designed the complete PCB layout, from component placement to manufacturing files.
+- Worked on the 2.4 GHz PCB antenna and impedance-matched feedline.
 - Assembled the board through manual SMD soldering.
-- Performed hardware debugging, including investigation of RF transmission issues related to the antenna ground plane.
+- Implemented I2C communication with the nPM1300 for battery voltage measurement, buck regulator control and LED management.
+- Investigated RF transmission issues and traced them to an antenna keepout region that had removed part of the required ground plane.
+
+## Hardware Components
+
+| Component | Function |
+|---|---|
+| Nordic nRF54L15 | BLE microcontroller |
+| Nordic nPM1300 | Power management IC |
+| MAX98357A | I2S audio amplifier |
+| 32 MHz crystal | MCU clock |
+| 32.768 kHz crystal | Low-frequency clock |
+| PCB antenna | 2.4 GHz wireless communication |
+| Speaker | Audio output |
+
+## Design Tools and Technologies
+
+- **KiCad:** Schematic capture and PCB layout.
+- **LTspice:** Circuit simulation.
+- **Embedded C:** Firmware development.
+- **I2C:** Communication with the power management IC.
+- **Bluetooth Low Energy:** Wireless communication.
+- **SMD soldering:** PCB assembly and hardware bring-up.
 
 ## Repository Structure
 
@@ -32,31 +95,24 @@ I was primarily responsible for the PCB design and hardware development.
 IELS2003_PCB/
 │
 ├── nRF_beacon/
-│   └── PCB design files
+│   └── KiCad project and PCB design files
 │
 ├── symbols_footprints/
 │   └── Custom KiCad symbols and footprints
 │
 ├── Rapport/
-│   └── Project documentation
+│   └── Project report and documentation
+│
+├── docs/
+│   ├── schematics.pdf
+│   └── schematics/
+│       ├── nRF_beacon.svg
+│       ├── nRF_beacon-MCU.svg
+│       ├── nRF_beacon-POWER.svg
+│       └── nRF_beacon-AUDIO.svg
 │
 └── README.md
 ```
-
-## Design Tools
-
-- **KiCad:** Schematic capture and PCB layout.
-- **LTspice:** Circuit simulation where applicable.
-- **Oscilloscope:** Hardware debugging and signal measurements.
-- **Nordic nRF Connect SDK:** Embedded development.
-
-## Hardware Development & Debugging
-
-During hardware bring-up, RF transmission issues were traced to an antenna keepout region that inadvertently removed part of the required ground plane.
-
-Identifying this layout issue provided practical insight into the relationship between PCB layout, ground plane design and antenna performance.
-
-The board was also assembled and tested to verify the hardware and power management functionality.
 
 ## Project Information
 
@@ -66,11 +122,12 @@ The board was also assembled and tested to verify the hardware and power managem
 | Institution | Norwegian University of Science and Technology (NTNU) |
 | Project period | April – June 2026 |
 | Team size | 3 students |
+| PCB software | KiCad |
 | Main MCU | Nordic nRF54L15 |
 | Power management | Nordic nPM1300 |
+| Audio amplifier | MAX98357A |
 | Wireless technology | Bluetooth Low Energy (2.4 GHz) |
-| PCB design software | KiCad |
 
 ---
 
-**Note:** This repository contains hardware design files from an academic team project. The contributions described above reflect my individual responsibilities within the project.
+*This repository contains hardware design files from an academic team project. The contributions described above reflect my individual responsibilities within the project.*
